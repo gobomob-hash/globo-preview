@@ -727,14 +727,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const tagsBox = stage.querySelector('.tags');
   const tags = [...stage.querySelectorAll('.tags span')];
   const anchors = [[0, 5.7, 0], [3.4, .8, 6.8], [.05, 1.9, 6.1], [-1.7, .9, 5.2], [-4.7, 1.9, 4.4]].map(a => new T.Vector3(...a));
-  const SKY = [[230, 237, 247], [10, 35, 66], [10, 35, 66], [6, 18, 38], [230, 237, 247], [10, 35, 66]]; // תכלת, כחול המותג וזהב בהיר
+  const SKY = [[11, 11, 14], [11, 11, 14], [11, 11, 14], [11, 11, 14], [11, 11, 14], [11, 11, 14]]; // שחור הבמה
   const v = new T.Vector3();
 
   const drawStory = (p, time) => {
     mount(stage); sunAt(78);
     setLook('story');
     const mobile = vw / vh < .95;
-    const night = kf(p, [[4.35, 0], [4.95, 1]]);
+    const night = kf(p, [[0, .72], [.55, .1], [1, 0], [4.35, 0], [4.95, 1]]);
     setNight(night);
 
     house.position.set(0, kf(p, [[0, 0], [3.05, 0], [3.5, 2.6], [3.7, 2.6], [3.92, 1.17], [4.1, 1.17], [4.4, 2.7], [4.55, 2.7], [4.95, 0]]), 0);
@@ -854,7 +854,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setLook(String(show.level));
     show.spin += (show.target - show.spin) * .08;
     show.lid += (show.lidTo - show.lid) * .08;
-    show.night += ((show.level === 2 ? 1 : 0) - show.night) * .06;
+    show.night += ((show.level === 2 ? 1 : .8) - show.night) * .06;
     setNight(show.night * .72);
     house.position.y = 0; swing.rotation.set(0, 0, 0); rig.visible = truck.visible = truck2.visible = dashes.visible = false; part(0, 0);
     clip.constant = 50; setLines(0, 0); explode(0, show.lid > .01); section(0);

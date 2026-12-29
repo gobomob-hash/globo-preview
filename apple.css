@@ -130,4 +130,3 @@ button, a, summary, label { touch-action: manipulation; }
 /* באנגלית המילים ארוכות יותר: עוברים לכפתור תפריט מוקדם יותר */
 @media (max-width: 1260px) { [lang="en"] .nav__links { display: none; } [lang="en"] .menu-btn { display: grid; } }
 @media (max-width: 1160px) { .nav__links { display: none; } .menu-btn { display: grid; } }
-.a11y { bottom: 72px; }

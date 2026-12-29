@@ -451,7 +451,7 @@
     const pick = keys => keys.map(k => all.find(f => f.key === k)).filter(Boolean);
     const contact = pick(['brand.name', 'brand.tagline', 'contact.phone', 'contact.whatsapp', 'contact.wa_message']);
     const seo = pick(['seo.title', 'seo.description']);
-    const colors = [['theme.ink', 'צבע כהה (רקעים וכותרות)'], ['theme.blue', 'צבע משני'], ['theme.yellow', 'צבע הדגשה (כפתורים)'], ['theme.teal', 'צבע הדגשה משני']];
+    const colors = [['theme.accent', 'צבע זוהר (כפתורים והילות)'], ['theme.yellow', 'זהב (הדגשות קטנות)'], ['theme.ink', 'צבע הכותרות והטקסט (בהיר)']];
     main.innerHTML = `
       <div class="adm-head"><div><h2>פרטי קשר וצבעים</h2><p>הטלפון והוואטסאפ מתעדכנים בכל הכפתורים באתר.</p></div></div>
       <section class="adm-card adm-group adm-group--flat"><h3>פרטי העסק</h3>${contact.map(fieldHtml).join('')}</section>

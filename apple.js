@@ -118,9 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
     track.addEventListener('dragstart', e => e.preventDefault());
   }
 
-  // אור עדין שעוקב אחרי העכבר על הכרטיסים
-  if (matchMedia('(hover: hover)').matches && !calm) document.querySelectorAll('.level, .price, .tile, .proj, .bento__cell:not(.reel, .bento__cell--photo), .faq details').forEach(c => {
-    c.classList.add('spot');
-    c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - b.left + 'px'); c.style.setProperty('--my', e.clientY - b.top + 'px'); }, { passive: true });
-  });
+  // ברשימות: מה שכלול מקבל וי, ומה שעולה בנפרד מקבל פלוס
+  const mark = ul => [...ul.children].forEach(li => li.classList.toggle('is-extra', /בתוספת|בתשלום|extra|separate|additional/i.test(li.textContent)));
+  document.querySelectorAll('.level__list').forEach(ul => { mark(ul); new MutationObserver(() => mark(ul)).observe(ul, { childList: true }); });
 });

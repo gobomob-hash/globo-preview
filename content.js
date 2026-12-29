@@ -9,7 +9,7 @@
   const CFG = window.SITE_CONFIG || {};
   const LIVE = Boolean(CFG.supabaseUrl && CFG.supabaseKey);
   const STORE = { content: 'lazy-site-content', leads: 'lazy-site-leads', seeded: 'lazy-site-seeded' };
-  const THEME_VARS = { 'theme.ink': '--ink', 'theme.blue': '--blue', 'theme.yellow': '--yellow', 'theme.teal': '--teal' };
+  const THEME_VARS = { 'theme.ink': '--ink', 'theme.blue': '--blue', 'theme.yellow': '--yellow', 'theme.teal': '--teal', 'theme.accent': '--accent' };
 
   const readJSON = (key, fallback) => {
     try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; }
