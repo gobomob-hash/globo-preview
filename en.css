@@ -18,3 +18,4 @@
 [dir="ltr"] .faq details p { padding: 0 48px 28px 0; }
 @media (max-width: 640px) { [dir="ltr"] .open .hero__title { font-size: 9.9vw; } [dir="ltr"] .open .hero__title em { font-size: .74em; } }
 @media (min-width: 641px) { [dir="ltr"] .open .hero__title { font-size: clamp(48px, min(8.8vw, 18vh), 160px); } }
+@media (max-width: 640px) { [dir="ltr"] main .btn { max-width: 100%; height: auto; white-space: normal; text-align: center; } }
