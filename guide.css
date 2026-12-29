@@ -55,3 +55,9 @@
 .g .g__proj li { font-size: 17px; }
 @media (max-width: 1000px) { .g__projs { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) { .g__projs { grid-template-columns: 1fr; } }
+
+/* בטלפון: כפתור הנגישות בצד שמאל, כדי שלא יסתיר טקסט. בדפים האלה אין שם כפתור וואטסאפ */
+@media (max-width: 860px) {
+  body:has(> main.g) .a11y { right: auto; left: 16px; }
+  body:has(> main.g) .a11y__panel { right: auto; left: 0; }
+}

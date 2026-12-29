@@ -70,3 +70,8 @@
 .shots button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 1000px) { .shots { columns: 2; } }
 @media (max-width: 700px) { .shots, .shots--2 { columns: 1; } }
+/* כרטיס פרויקט: לחיצה בכל מקום פותחת את העמוד */
+.lib__card--go { position: relative; }
+.lib__card--go .lib__links a::after { content: ''; position: absolute; inset: 0; border-radius: 22px; }
+.lib__card--go .lib__links a:focus-visible { outline: none; } .lib__card--go .lib__links a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 860px) { .lib__card--go .lib__count { inset: auto 12px 12px auto; } }
