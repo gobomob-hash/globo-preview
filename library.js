@@ -92,7 +92,7 @@
       box.addEventListener('keydown', x => { if (x.key === 'ArrowLeft') show(at + 1); if (x.key === 'ArrowRight') show(at - 1); });
       document.body.append(box);
     }
-    list = JSON.parse(b.dataset.photos); show(0); box.showModal();
+    list = JSON.parse(b.dataset.photos); show(Number(b.dataset.at) || 0); box.showModal();
   });
 
   // ---------- דף של סרטון שנוסף מאזור הניהול ----------
@@ -117,6 +117,7 @@
 
   function fill() {
     if (kind === 'watch') { watch(); return; }
+    if (kind === 'projects' || kind === 'project') return;
     items(kind === 'videos' ? 'vid.' : 'cat.').forEach(i => {
       $('.lib__grid', section(i.cat || 'עוד')).prepend(kind === 'videos' ? videoCard(i) : catalogCard(i));
     });
