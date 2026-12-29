@@ -61,3 +61,56 @@
   body:has(> main.g) .a11y { right: auto; left: 16px; }
   body:has(> main.g) .a11y__panel { right: auto; left: 0; }
 }
+
+/* שרשרת תחנות: עיגולי תמונות וכרטיס גדול שהטקסט בו נמוג אל התמונה */
+.way { position: relative; margin-top: 30px; }
+.way > input { position: absolute; opacity: 0; pointer-events: none; }
+.way__nav { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.way__nav::before { content: ''; position: absolute; top: 48px; inset-inline: 8%; height: 1px; background: color-mix(in srgb, var(--accent) 60%, transparent); }
+.way__nav label { position: relative; display: grid; justify-items: center; gap: 12px; cursor: pointer; font-family: var(--display); font-size: 17px; font-weight: 600; text-align: center; color: var(--muted); transition: color .25s; }
+.way__nav span { width: 96px; height: 96px; padding: 4px; border-radius: 50%; background: #0B0B0E; box-shadow: 0 0 0 1px rgb(255 255 255 / .28); transition: box-shadow .25s, transform .25s; }
+.way__nav img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.way__nav label:hover { color: #fff; }
+.way__cards { margin-top: 32px; }
+.way article { display: none; position: relative; min-height: 440px; border-radius: 24px; overflow: hidden; background: #0D1220; box-shadow: var(--edge); }
+.way article > img { position: absolute; inset-block: 0; inset-inline-end: 0; width: 64%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(to left, transparent, #000 45%); mask-image: linear-gradient(to left, transparent, #000 45%); }
+.way article > div { position: relative; width: 50%; min-height: 440px; padding: 44px; display: flex; flex-direction: column; justify-content: center; }
+.way small { font-size: 16px; font-weight: 600; color: var(--accent-soft); }
+.way article h3 { margin: 8px 0 14px; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.15; }
+#way1:checked ~ .way__cards article:nth-child(1) { display: block; animation: way-in .45s ease both; }
+#way1:checked ~ .way__nav label:nth-child(1) { color: #fff; }
+#way1:checked ~ .way__nav label:nth-child(1) span { box-shadow: 0 0 0 3px var(--accent), 0 0 34px rgb(47 107 255 / .5); transform: scale(1.06); }
+#way1:focus-visible ~ .way__nav label:nth-child(1) { outline: 3px solid #fff; outline-offset: 6px; border-radius: 14px; }
+#way2:checked ~ .way__cards article:nth-child(2) { display: block; animation: way-in .45s ease both; }
+#way2:checked ~ .way__nav label:nth-child(2) { color: #fff; }
+#way2:checked ~ .way__nav label:nth-child(2) span { box-shadow: 0 0 0 3px var(--accent), 0 0 34px rgb(47 107 255 / .5); transform: scale(1.06); }
+#way2:focus-visible ~ .way__nav label:nth-child(2) { outline: 3px solid #fff; outline-offset: 6px; border-radius: 14px; }
+#way3:checked ~ .way__cards article:nth-child(3) { display: block; animation: way-in .45s ease both; }
+#way3:checked ~ .way__nav label:nth-child(3) { color: #fff; }
+#way3:checked ~ .way__nav label:nth-child(3) span { box-shadow: 0 0 0 3px var(--accent), 0 0 34px rgb(47 107 255 / .5); transform: scale(1.06); }
+#way3:focus-visible ~ .way__nav label:nth-child(3) { outline: 3px solid #fff; outline-offset: 6px; border-radius: 14px; }
+#way4:checked ~ .way__cards article:nth-child(4) { display: block; animation: way-in .45s ease both; }
+#way4:checked ~ .way__nav label:nth-child(4) { color: #fff; }
+#way4:checked ~ .way__nav label:nth-child(4) span { box-shadow: 0 0 0 3px var(--accent), 0 0 34px rgb(47 107 255 / .5); transform: scale(1.06); }
+#way4:focus-visible ~ .way__nav label:nth-child(4) { outline: 3px solid #fff; outline-offset: 6px; border-radius: 14px; }
+#way5:checked ~ .way__cards article:nth-child(5) { display: block; animation: way-in .45s ease both; }
+#way5:checked ~ .way__nav label:nth-child(5) { color: #fff; }
+#way5:checked ~ .way__nav label:nth-child(5) span { box-shadow: 0 0 0 3px var(--accent), 0 0 34px rgb(47 107 255 / .5); transform: scale(1.06); }
+#way5:focus-visible ~ .way__nav label:nth-child(5) { outline: 3px solid #fff; outline-offset: 6px; border-radius: 14px; }
+#way6:checked ~ .way__cards article:nth-child(6) { display: block; animation: way-in .45s ease both; }
+#way6:checked ~ .way__nav label:nth-child(6) { color: #fff; }
+#way6:checked ~ .way__nav label:nth-child(6) span { box-shadow: 0 0 0 3px var(--accent), 0 0 34px rgb(47 107 255 / .5); transform: scale(1.06); }
+#way6:focus-visible ~ .way__nav label:nth-child(6) { outline: 3px solid #fff; outline-offset: 6px; border-radius: 14px; }
+@keyframes way-in { from { opacity: 0; transform: translateY(10px); } }
+.g .g__warn { max-width: none; margin-top: 18px; padding: 20px 26px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--yellow); }
+.g__warn strong { color: var(--yellow); }
+@media (max-width: 760px) {
+  .way__nav { grid-template-columns: repeat(3, 1fr); gap: 20px 8px; } .way__nav::before { display: none; }
+  .way__nav span { width: 84px; height: 84px; }
+  .way article > img { position: static; width: 100%; height: 240px; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .way article > div { width: auto; min-height: 0; padding: 8px 22px 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .way article { animation: none !important; } }
+.g .g__warn h3 { margin: 0 0 6px; color: var(--yellow); }
+.g .g__warn ul { margin: 8px 0 4px; }
+.g .g__warn strong { color: #fff; }

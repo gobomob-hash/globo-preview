@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="apple.css?6">
   <link rel="stylesheet" href="colors.css?3">
-  <link rel="stylesheet" href="tech.css?51">
+  <link rel="stylesheet" href="tech.css?54">
   <link rel="stylesheet" href="steel.css?5">
   <script src="a11y.js?3"></script>
   <script src="config.js?2"></script>
@@ -68,6 +68,7 @@
         <video class="open__video" src="assets/110.mp4" data-phone="assets/109.mp4" data-phone-poster="assets/46.jpg" data-edit-video="open.video" data-label="סרטון הפתיחה" poster="assets/47.jpg" aria-label="צילומים מהשטח: שיירת משאיות, הנפת מבנה במנוף, עבודה בלילה, חיבור שני חצאי בית ומרפסת עץ מוכנה" muted loop playsinline preload="none"></video>
         <div class="open__text">
           <h1 class="hero__title"><span data-edit="hero.title1" data-label="כותרת, שורה ראשונה">מבנים יבילים</span> <em data-edit="hero.title2" data-label="כותרת, שורה מודגשת">ברמת גימור של בית</em></h1>
+          <p class="hero__incl" data-edit="hero.incl" data-label="שורה מתחת לכותרת">הובלה ומנוף כלולים במחיר</p>
           <div class="hero__actions">
             <a class="btn" href="#contact"><span data-edit="hero.cta" data-label="כפתור ראשי">קבלו הצעת מחיר</span></a>
             <a class="link" data-edit-wa href="https://wa.me/972547151111"><span data-edit="hero.cta2" data-label="כפתור משני">דברו איתנו בוואטסאפ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
@@ -169,6 +170,7 @@
     <!-- מבט מקרוב: הדגם ורמות הגימור -->
     <section class="showroom" id="levels" data-section="רמות גימור">
       <div class="wrap">
+        <p class="eyebrow" data-edit="levels.eyebrow" data-label="שורה קטנה מעל הכותרת">רמות גימור</p>
         <h2 class="title"><span data-edit="levels.title1" data-label="כותרת, התחלה">אותו מבנה,</span> <span data-edit="levels.title2" data-label="כותרת, מילים מודגשות">שלוש רמות</span></h2>
         <div class="showroom__bar">
           <div class="seg" role="group" aria-label="בחירת רמת גימור"><button type="button" class="level__pick" aria-pressed="false"><span data-edit="l1.name">סטנדרט</span></button><button type="button" class="level__pick" aria-pressed="false"><span data-edit="l2.name">משודרג</span></button><button type="button" class="level__pick" aria-pressed="false"><span data-edit="l3.name">VIP</span></button></div>
@@ -208,7 +210,9 @@
     <!-- מחירים וקטלוג -->
     <section class="section" id="prices" data-section="מחירים">
       <div class="wrap">
+        <p class="eyebrow" data-edit="prices.eyebrow" data-label="שורה קטנה מעל הכותרת">מחירים</p>
         <h2 class="title"><span data-edit="prices.title" data-label="כותרת">כמה זה עולה למ"ר</span></h2>
+        <div class="incl"><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h27v12H2zM29 9h8l7 5v3H29z"/><circle cx="10" cy="19" r="3"/><circle cx="22" cy="19" r="3"/><circle cx="38" cy="19" r="3"/></svg><p><strong data-edit="prices.incl" data-label="הדגשה מעל המחירים">ההובלה והמנוף כבר בתוך המחיר</strong><span data-edit="prices.incl2" data-label="הדגשה מעל המחירים, הסבר">משווים הצעות? בדקו שגם בהצעה השנייה ההובלה והמנוף כלולים.</span></p></div>
         <div class="prices">
           <article class="price">
             <h3 data-edit="p1.name" data-label="מחיר 1, שם">מבנה בסיסי</h3>
@@ -218,7 +222,7 @@
           <article class="price">
             <h3 data-edit="p2.name" data-label="מחיר 2, שם">מבנה סטנדרטי</h3>
             <p class="price__num"><span data-edit="p2.price" data-label="מחיר 2, סכום">2,800 ₪</span><small> למ"ר</small></p>
-            <ul class="level__list" data-edit="p2.list" data-type="list" data-label="מחיר 2, פירוט (מופרד בפסיקים)"><li>כולל מטבח סטנדרטי</li><li>כולל מקלחת ושירותים</li><li>מטבח בהתאמה אישית בתוספת מחיר</li><li>כולל הובלה ומנוף</li><li>כולל חיבורים רגילים</li></ul>
+            <ul class="level__list" data-edit="p2.list" data-type="list" data-label="מחיר 2, פירוט (מופרד בפסיקים)"><li>כולל הובלה ומנוף</li><li>כולל חיבורים רגילים</li><li>כולל מטבח סטנדרטי</li><li>כולל מקלחת ושירותים</li><li>מטבח בהתאמה אישית בתוספת מחיר</li></ul>
           </article>
         </div>
         <p class="prices__note" data-edit="prices.note" data-label="הערה מתחת למחירים" data-type="long">מבנה ברמת VIP עולה 4,000 עד 4,500 ₪ למ"ר. המחירים לא כוללים מע"מ, הובלה חריגה או מנופים חריגים. המחיר הסופי נקבע לפי הגודל והמפרט, ונכתב בהצעה.</p>
@@ -229,6 +233,7 @@
     <!-- הבית אצלך במגרש: הדגם יורד לתוך תמונה של הגולש. התמונה נשארת במכשיר שלו -->
     <section class="section plot" id="plot" data-section="הבית אצלך במגרש">
       <div class="wrap">
+        <p class="eyebrow" data-edit="plot.eyebrow" data-label="שורה קטנה מעל הכותרת">הדמיה במגרש</p>
         <h2 class="title" data-edit="plot.title" data-label="כותרת">ככה הבית ייראה אצלך במגרש</h2>
         <p class="lead-in" data-edit="plot.sub" data-label="משפט מתחת לכותרת">מצלמים את המגרש בטלפון, והבית יורד מהמנוף ישר לתוך התמונה.</p>
         <img class="plot__src" src="assets/29.jpg" crossorigin="anonymous" data-edit-img="plot.sample" data-label="תמונת מגרש לדוגמה" alt="" hidden>
@@ -260,6 +265,7 @@
     <!-- מה אנחנו בונים -->
     <section class="section" id="build" data-section="מה אנחנו בונים">
       <div class="wrap">
+        <p class="eyebrow" data-edit="build.eyebrow" data-label="שורה קטנה מעל הכותרת">סוגי מבנים</p>
         <h2 class="title"><span data-edit="build.title1" data-label="כותרת, התחלה">מבית למשפחה</span> <span data-edit="build.title2" data-label="כותרת, מילים מודגשות">ועד ישיבה</span></h2>
         <p class="lead-in" data-edit="build.sub" data-label="משפט מתחת לכותרת">כל מבנה מתוכנן איתכם, מיוצר בתנאי מפעל ומוצב אצלכם בשטח, עם המטבח, חדרי הרחצה והריצוף שבחרתם.</p>
         <div class="tiles">
@@ -282,6 +288,7 @@
     <!-- סיורים בתוך הבתים -->
     <section class="section inside" id="inside" data-section="סיורים בבתים">
       <div class="wrap">
+        <p class="eyebrow" data-edit="inside.eyebrow" data-label="שורה קטנה מעל הכותרת">סיורים בבתים</p>
         <h2 class="title" data-edit="inside.title" data-label="כותרת">בואו נראה איך זה מבפנים</h2>
         <p class="lead-in" data-edit="inside.sub" data-label="משפט מתחת לכותרת">סיורים קצרים בבתים שבנינו, כמו שצולמו בשטח.</p>
       </div>
@@ -349,6 +356,7 @@
     <!-- פרויקטים -->
     <section class="section section--grey" id="projects" data-section="פרויקטים">
       <div class="wrap">
+        <p class="eyebrow" data-edit="projects.eyebrow" data-label="שורה קטנה מעל הכותרת">פרויקטים</p>
         <h2 class="title"><span data-edit="projects.title1" data-label="כותרת, התחלה">מבנים שכבר</span> <span data-edit="projects.title2" data-label="כותרת, מילה מודגשת">עומדים</span></h2>
         <p class="lead-in" data-edit="projects.sub" data-label="משפט מתחת לכותרת">צילומים אמיתיים מהפרויקטים שלנו, גמורים ובעבודה, בלי הדמיות.</p>
         <p class="he-only center"><a class="btn" href="projects.html">סיפורי הפרויקטים</a></p>
@@ -654,6 +662,7 @@
     <!-- לקוחות -->
     <section class="section section--tight clients" id="clients" data-section="לקוחות">
       <div class="wrap">
+        <p class="eyebrow" data-edit="clients.eyebrow" data-label="שורה קטנה מעל הכותרת">לקוחות</p>
         <h2 class="title" data-edit="clients.title" data-label="כותרת">בין הלקוחות שלנו</h2>
         <ul class="clients__row">
           <li><img src="assets/123.png" data-edit-img="clients.1" data-label="לוגו לקוח 1" alt="עיריית בני ברק" loading="lazy"></li>
@@ -671,6 +680,7 @@
     <!-- הצוות -->
     <section class="section team" id="team" data-section="הצוות">
       <div class="wrap">
+        <p class="eyebrow" data-edit="team.eyebrow" data-label="שורה קטנה מעל הכותרת">הצוות</p>
         <h2 class="title"><span data-edit="team.title1" data-label="כותרת, התחלה">אנשים שאפשר</span> <span data-edit="team.title2" data-label="כותרת, מילה מודגשת">להרים אליהם טלפון</span></h2>
         <p class="lead-in" data-edit="team.sub" data-label="פסקה" data-type="long">החברה קיימת 3 שנים, ומאחוריה 15 שנות ניסיון בתחום הבנייה. הכלל שלנו: מחיר הפתיחה הוא מחיר הסיום. כל תוספת מסוכמת מראש.</p>
         <img class="team__photo" src="assets/6.jpg" data-edit-img="team.image" data-label="תמונה ליד הצוות" alt="מבנה מורם במנוף בלילה, עם הצוות בשטח" loading="lazy" width="1600" height="900">
@@ -686,7 +696,8 @@
     <section class="section section--tight" id="faq" data-section="שאלות נפוצות">
       <div class="wrap faq">
         <div class="head head--center">
-          <h2 class="title" data-edit="faq.title" data-label="כותרת">לפני שמזמינים</h2>
+          <p class="eyebrow" data-edit="faq.eyebrow" data-label="שורה קטנה מעל הכותרת">שאלות נפוצות</p>
+        <h2 class="title" data-edit="faq.title" data-label="כותרת">לפני שמזמינים</h2>
         </div>
         <details>
           <summary data-edit="faq.1.q" data-label="שאלה 1">מה זה בעצם מבנה יביל?</summary>
