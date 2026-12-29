@@ -194,14 +194,16 @@
     try { Object.assign(state, await loadContent()); } catch { /* נשארים עם התוכן המקורי */ }
     apply(state);
     setupForm();
+    window.LazySite.ready = true;
+    document.dispatchEvent(new CustomEvent('site:ready'));
 
     if (!EN && new URLSearchParams(location.search).has('admin')) {
       const css = document.createElement('link');
       css.rel = 'stylesheet';
-      css.href = 'admin/admin.css';
+      css.href = 'admin/admin.css?2';
       document.head.append(css);
       const js = document.createElement('script');
-      js.src = 'admin/admin.js';
+      js.src = 'admin/admin.js?2';
       document.body.append(js);
     }
   }

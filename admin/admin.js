@@ -55,6 +55,13 @@
         if (error) throw error;
       }
     },
+    async uploadFile(key, file) {
+      const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
+      const path = `files/${key}-${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from('site').upload(path, file, { contentType: file.type });
+      if (error) throw error;
+      return sb.storage.from('site').getPublicUrl(path).data.publicUrl;
+    },
     async uploadImage(key, file) {
       const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
       const path = `images/${key.replace(/[^a-z0-9]+/gi, '-')}-${Date.now()}.${ext}`;
@@ -76,6 +83,7 @@
       for (const [k, v] of Object.entries(map)) { if (v === null) delete content[k]; else content[k] = v; }
       if (!S.demo.setContent(content)) throw new Error('הדפדפן לא הצליח לשמור. אולי התמונה גדולה מדי.');
     },
+    async uploadFile() { throw new Error('במצב הדגמה אי אפשר להעלות קבצים. אפשר להדביק קישור.'); },
     async uploadImage(key, file) { return shrinkToDataUrl(file, key === 'brand.logo' ? 600 : 1400); }
   };
 
@@ -195,6 +203,8 @@
   const TABS = [
     { id: 'leads', label: 'פניות' },
     { id: 'texts', label: 'טקסטים' },
+    { id: 'catalogs', label: 'קטלוגים' },
+    { id: 'videos', label: 'סרטוני ידע' },
     { id: 'images', label: 'לוגו ותמונות' },
     { id: 'settings', label: 'פרטי קשר וצבעים' }
   ];
@@ -248,7 +258,7 @@
     tab = id;
     root.querySelectorAll('.adm-tab').forEach(b => b.classList.toggle('adm-tab--on', b.dataset.tab === id));
     const main = root.querySelector('.adm-main');
-    ({ leads: viewLeads, texts: viewTexts, images: viewImages, settings: viewSettings })[id](main);
+    ({ leads: viewLeads, texts: viewTexts, images: viewImages, settings: viewSettings, catalogs: m => viewLibrary(m, 'cat'), videos: m => viewLibrary(m, 'vid') })[id](main);
   }
 
   function markDirty(key, value) {
@@ -395,6 +405,88 @@
           <div class="adm-group__body">${list.map(fieldHtml).join('')}</div>
         </details>`).join('')}`;
     bindFields(main);
+  }
+
+  // ---------- קטלוגים וסרטוני ידע ----------
+  // כל פריט נשמר לבד: cat.<מזהה> או vid.<מזהה>, והערך הוא JSON
+  const LIB = {
+    cat: { title: 'קטלוגים', page: 'catalogs.html', sub: 'כל קטלוג שתוסיפו יופיע מיד בדף הקטלוגים, בקטגוריה שבחרתם.', add: 'הוספת קטלוג', cats: ['סוגי מבנים', 'חיפויי חוץ', 'הגמר בפנים'] },
+    vid: { title: 'סרטוני ידע', page: 'knowledge.html', sub: 'כל סרטון מקבל דף משלו, כדי שגוגל ימצא אותו.', add: 'הוספת סרטון', cats: ['איך בונים', 'הובלה והצבה', 'סיור בבתים', 'חומרי בנייה', 'לפני שקונים'] }
+  };
+  const YT = /^https:\/\/(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))[\w-]{11}/;
+
+  // תמונת שער מתוך קובץ סרטון
+  function frameOf(file) {
+    return new Promise(resolve => {
+      const v = document.createElement('video');
+      const done = x => { clearTimeout(t); URL.revokeObjectURL(v.src); resolve(x); };
+      const t = setTimeout(() => done(null), 15000);
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(file);
+      v.onloadedmetadata = () => { v.currentTime = Math.min(2, v.duration / 3); };
+      v.onseeked = () => {
+        const k = Math.min(1, 720 / v.videoWidth), c = document.createElement('canvas');
+        c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        const wide = v.videoWidth > v.videoHeight;
+        c.toBlob(b => done(b && { file: new File([b], 'cover.jpg', { type: 'image/jpeg' }), wide }), 'image/jpeg', 0.85);
+      };
+      v.onerror = () => done(null);
+    });
+  }
+
+  function viewLibrary(main, kind) {
+    const L = LIB[kind], vid = kind === 'vid';
+    const list = Object.keys(S.state).filter(k => k.startsWith(kind + '.')).sort().reverse()
+      .map(k => { try { return { key: k, ...JSON.parse(S.state[k]) }; } catch { return null; } }).filter(Boolean);
+    const cats = [...new Set([...L.cats, ...list.map(i => i.cat).filter(Boolean)])];
+    main.innerHTML = `
+      <div class="adm-head"><div><h2>${L.title}</h2><p>${L.sub}</p></div><a class="adm-btn adm-btn--ghost-dark adm-btn--sm" href="${L.page}" target="_blank" rel="noopener">לדף באתר</a></div>
+      <form class="adm-card adm-group adm-group--flat"><h3>${L.add}</h3>
+        <label class="adm-field"><span>שם</span><input name="title" required maxlength="100" placeholder="${vid ? 'למשל: איך בודקים בידוד בקיר' : 'למשל: גווני אבן לחיפוי'}"></label>
+        <label class="adm-field"><span>קטגוריה (בוחרים מהרשימה או כותבים חדשה)</span><input name="cat" required maxlength="40" list="adm-cats"></label>
+        <datalist id="adm-cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+        <label class="adm-field"><span>${vid ? 'הסבר: מה לומדים בסרטון (2 עד 5 משפטים, זה מה שגוגל קורא)' : 'הסבר קצר'}</span><textarea name="text" rows="${vid ? 5 : 2}" maxlength="4000" ${vid ? 'required' : ''}></textarea></label>
+        ${vid ? `<label class="adm-field"><span>קישור ליוטיוב (הכי מומלץ)</span><input name="url" dir="ltr" placeholder="https://youtube.com/shorts/..."></label>
+        <label class="adm-field"><span>או קובץ סרטון MP4, עד 50MB</span><input type="file" name="file" accept="video/mp4"></label>`
+        : `<label class="adm-field"><span>קובץ הקטלוג, PDF עד 50MB</span><input type="file" name="file" accept="application/pdf"></label>
+        <label class="adm-field"><span>תמונות (הראשונה היא תמונת השער)</span><input type="file" name="photos" accept="image/*" multiple></label>`}
+        <button class="adm-btn adm-btn--yellow" type="submit">${L.add}</button>
+        <p role="status" class="adm-lib__msg"></p>
+      </form>
+      <div class="adm-leads">${list.length ? list.map(i => `<article class="adm-card adm-lead"><div class="adm-lead__head"><b>${esc(i.title)}</b><span class="adm-pill">${esc(i.cat)}</span></div>${i.text ? `<p class="adm-lead__msg">${esc(i.text.slice(0, 160))}</p>` : ''}<div class="adm-lead__foot"><button class="adm-link adm-link--danger" data-libdel="${esc(i.key)}">מחיקה</button></div></article>`).join('') : '<p class="adm-empty">עוד לא הוספתם פריטים מכאן. מה שהיה באתר מההתחלה לא מופיע ברשימה הזו.</p>'}</div>`;
+    main.oninput = main.onchange = null;
+    main.onclick = async e => {
+      const d = e.target.closest('[data-libdel]');
+      if (!d || !confirm('להסיר את הפריט מהאתר?')) return;
+      try { await api.saveContent({ [d.dataset.libdel]: null }); delete S.state[d.dataset.libdel]; viewLibrary(main, kind); toast('הפריט הוסר'); }
+      catch { toast('המחיקה נכשלה', true); }
+    };
+    const form = main.querySelector('form'), msg = main.querySelector('.adm-lib__msg');
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const f = form.elements, file = f.file.files[0], url = vid ? f.url.value.trim() : '', photos = vid ? [] : [...f.photos.files];
+      const bad = vid ? (!url && !file ? 'חסר קישור ליוטיוב או קובץ סרטון' : url && !YT.test(url) ? 'הקישור צריך להיות של סרטון ביוטיוב' : '') : (!file && !photos.length ? 'חסר קובץ PDF או תמונה אחת לפחות' : '');
+      if (bad) { msg.textContent = bad; return; }
+      if ([file, ...photos].some(x => x && x.size > 50 * 1024 * 1024)) { msg.textContent = 'הקובץ גדול מ-50MB. נסו קובץ קטן יותר, או יוטיוב.'; return; }
+      const btn = form.querySelector('[type="submit"]'), id = Date.now().toString(36);
+      btn.disabled = true; msg.textContent = 'מעלה, לא לסגור את הדף...';
+      try {
+        const item = { title: f.title.value.trim(), cat: f.cat.value.trim(), text: f.text.value.trim(), date: new Date().toISOString() };
+        if (vid) {
+          if (url) { item.url = url; item.wide = !/shorts\//.test(url); }
+          else { const c = await frameOf(file); if (c) { item.wide = c.wide; item.cover = await api.uploadImage('vid-' + id, c.file); } item.url = await api.uploadFile('vid-' + id, file); }
+        } else {
+          item.photos = [];
+          for (const [n, p] of photos.entries()) item.photos.push(await api.uploadImage(`cat-${id}-${n}`, p));
+          if (file) item.file = await api.uploadFile('cat-' + id, file);
+        }
+        const key = `${kind}.${id}`, value = JSON.stringify(item);
+        await api.saveContent({ [key]: value });
+        S.state[key] = value;
+        viewLibrary(main, kind);
+        toast('נוסף. זה כבר באתר.');
+      } catch (err) { btn.disabled = false; msg.textContent = err.message || 'ההעלאה נכשלה. נסו שוב.'; }
+    };
   }
 
   // ---------- לוגו ותמונות ----------

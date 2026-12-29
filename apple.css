@@ -130,3 +130,6 @@ button, a, summary, label { touch-action: manipulation; }
 /* באנגלית המילים ארוכות יותר: עוברים לכפתור תפריט מוקדם יותר */
 @media (max-width: 1260px) { [lang="en"] .nav__links { display: none; } [lang="en"] .menu-btn { display: grid; } }
 @media (max-width: 1160px) { .nav__links { display: none; } .menu-btn { display: grid; } }
+/* תפריט: במסך מחשב בינוני מסתירים שני קישורים לחלקים שבדף הבית, כדי שלא יעלו על הלוגו */
+@media (min-width: 1161px) and (max-width: 1620px) { [lang="he"] .nav__links { gap: 20px; } [lang="he"] .nav__links a:is([href="#levels"], [href="#plot"]) { display: none; } }
+@media (min-width: 1161px) and (max-width: 1300px) { [lang="he"] .nav__links { display: none; } [lang="he"] .menu-btn { display: grid; } }
