@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="apple.css?6">
   <link rel="stylesheet" href="colors.css?3">
-  <link rel="stylesheet" href="tech.css?6">
+  <link rel="stylesheet" href="tech.css?51">
   <link rel="stylesheet" href="steel.css?5">
   <script src="a11y.js?3"></script>
   <script src="config.js?2"></script>
@@ -103,7 +103,7 @@
         <div class="panel panel--step">
           <span class="panel__num" aria-hidden="true">3</span>
           <h2 class="panel__title" data-edit="step.3.title" data-label="צעד 3, כותרת">ייצור בתנאי מפעל</h2>
-          <p class="panel__text" data-edit="step.3.text" data-label="צעד 3, הסבר" data-type="long">המבנה נבנה במפעל לפי המפרט שבחרתם. בית מודולרי רגיל מסופק תוך 2 עד 4 חודשים מההזמנה.</p>
+          <p class="panel__text" data-edit="step.3.text" data-label="צעד 3, הסבר" data-type="long">המבנה נבנה במפעל לפי המפרט שבחרתם. מבנה סטנדרטי מסופק תוך חודש עד חודשיים מההזמנה.</p>
         </div>
         <div class="panel panel--step">
           <span class="panel__num" aria-hidden="true">4</span>
@@ -218,10 +218,10 @@
           <article class="price">
             <h3 data-edit="p2.name" data-label="מחיר 2, שם">מבנה סטנדרטי</h3>
             <p class="price__num"><span data-edit="p2.price" data-label="מחיר 2, סכום">2,800 ₪</span><small> למ"ר</small></p>
-            <ul class="level__list" data-edit="p2.list" data-type="list" data-label="מחיר 2, פירוט (מופרד בפסיקים)"><li>כולל מטבח סטנדרטי</li><li>כולל מקלחת ושירותים</li><li>מטבח בהתאמה אישית בתוספת מחיר</li><li>הובלה בתשלום נפרד</li><li>חיבורים בתשלום נפרד</li></ul>
+            <ul class="level__list" data-edit="p2.list" data-type="list" data-label="מחיר 2, פירוט (מופרד בפסיקים)"><li>כולל מטבח סטנדרטי</li><li>כולל מקלחת ושירותים</li><li>מטבח בהתאמה אישית בתוספת מחיר</li><li>כולל הובלה ומנוף</li><li>כולל חיבורים רגילים</li></ul>
           </article>
         </div>
-        <p class="prices__note" data-edit="prices.note" data-label="הערה מתחת למחירים" data-type="long">המחירים לא כוללים מע"מ, הובלה חריגה או מנופים חריגים. המחיר הסופי נקבע לפי הגודל והמפרט, ונכתב בהצעה.</p>
+        <p class="prices__note" data-edit="prices.note" data-label="הערה מתחת למחירים" data-type="long">מבנה ברמת VIP עולה 4,000 עד 4,500 ₪ למ"ר. המחירים לא כוללים מע"מ, הובלה חריגה או מנופים חריגים. המחיר הסופי נקבע לפי הגודל והמפרט, ונכתב בהצעה.</p>
         <p class="center"><a class="btn" href="assets/catalog.pdf" target="_blank" rel="noopener"><span data-edit="prices.catalog" data-label="כפתור הקטלוג">לצפייה בקטלוג המבנים (PDF)</span></a></p>
       </div>
     </section>
@@ -351,6 +351,7 @@
       <div class="wrap">
         <h2 class="title"><span data-edit="projects.title1" data-label="כותרת, התחלה">מבנים שכבר</span> <span data-edit="projects.title2" data-label="כותרת, מילה מודגשת">עומדים</span></h2>
         <p class="lead-in" data-edit="projects.sub" data-label="משפט מתחת לכותרת">צילומים אמיתיים מהפרויקטים שלנו, גמורים ובעבודה, בלי הדמיות.</p>
+        <p class="he-only center"><a class="btn" href="projects.html">סיפורי הפרויקטים</a></p>
         <div class="filters" role="group" aria-label="סינון פרויקטים">
           <button class="filter is-on" type="button" data-filter="all">הכל</button>
           <button class="filter" type="button" data-filter="home"><span data-edit="cat.home" data-label="קטגוריה: בתי מגורים">בתי מגורים</span></button>
@@ -371,7 +372,7 @@
           </div>
           <div class="proj__body">
             <h3 data-edit="p2.title" data-label="פרויקט: כותרת">שכונת מגורים, מיצד</h3>
-            <p data-edit="p2.desc" data-label="פרויקט: תיאור" data-type="long">עשרות יחידות דיור עם פאנלים סולאריים, מוצבות על הגבעה</p>
+            <p data-edit="p2.desc" data-label="פרויקט: תיאור" data-type="long">שכונה של בתים עם פאנלים סולאריים, כ-100 מ"ר ליחידה. נמסרו בקבוצות של כ-12 בתים, כחודשיים לכל קבוצה</p>
             <span class="proj__count">5 תמונות</span>
           </div>
         </article>
@@ -381,7 +382,7 @@
           </div>
           <div class="proj__body">
             <h3 data-edit="p20.title" data-label="פרויקט: כותרת">בית פרטי, קדומים</h3>
-            <p data-edit="p20.desc" data-label="פרויקט: תיאור" data-type="long">מבנה מגורים בחיפוי דמוי עץ, עם דלת כניסה לבנה</p>
+            <p data-edit="p20.desc" data-label="פרויקט: תיאור" data-type="long">יחידת צימר של 44 מ"ר בחיפוי דמוי עץ. הוקמה ב-2025 תוך ארבעה שבועות</p>
             <span class="proj__count">תמונה אחת</span>
           </div>
         </article>
@@ -525,7 +526,7 @@
           </div>
           <div class="proj__body">
             <h3 data-edit="p5.title" data-label="פרויקט: כותרת">בית מדרש, מודיעין</h3>
-            <p data-edit="p5.desc" data-label="פרויקט: תיאור" data-type="long">חיפוי עץ, תאורה לינארית ופינת אוכל, מוכן לשימוש מהיום הראשון</p>
+            <p data-edit="p5.desc" data-label="פרויקט: תיאור" data-type="long">חיפוי עץ, תאורה קווית ופינת אוכל. הלקוח חוזר ומזמין כ-400 מ"ר בכל שנה</p>
             <span class="proj__count">4 תמונות</span>
           </div>
         </article>
@@ -671,12 +672,13 @@
     <section class="section team" id="team" data-section="הצוות">
       <div class="wrap">
         <h2 class="title"><span data-edit="team.title1" data-label="כותרת, התחלה">אנשים שאפשר</span> <span data-edit="team.title2" data-label="כותרת, מילה מודגשת">להרים אליהם טלפון</span></h2>
-        <p class="lead-in" data-edit="team.sub" data-label="פסקה" data-type="long">החברה קיימת 3 שנים, ומאחוריה 15 שנות ניסיון בתחום הבנייה. אנחנו מלווים כל פרויקט בעצמנו, מהשאלון הראשון ועד שהמבנה עומד ומוכן.</p>
+        <p class="lead-in" data-edit="team.sub" data-label="פסקה" data-type="long">החברה קיימת 3 שנים, ומאחוריה 15 שנות ניסיון בתחום הבנייה. הכלל שלנו: מחיר הפתיחה הוא מחיר הסיום. כל תוספת מסוכמת מראש.</p>
         <img class="team__photo" src="assets/6.jpg" data-edit-img="team.image" data-label="תמונה ליד הצוות" alt="מבנה מורם במנוף בלילה, עם הצוות בשטח" loading="lazy" width="1600" height="900">
         <ul class="people">
           <li><b data-edit="team.1.name" data-label="איש צוות 1, שם">נתנאל</b><span data-edit="team.1.role" data-label="איש צוות 1, תפקיד">מנכ״ל ומייסד</span></li>
-          <li><b data-edit="team.2.name" data-label="איש צוות 2, שם">דוד</b><span data-edit="team.2.role" data-label="איש צוות 2, תפקיד">15 שנות ניסיון בתחום הבנייה</span></li>
+          <li><b data-edit="team.2.name" data-label="איש צוות 2, שם">דוד</b><span data-edit="team.2.role" data-label="איש צוות 2, תפקיד">15 שנות ניסיון בניהול פרויקטי בנייה וייבוא</span></li>
         </ul>
+        <p class="he-only center"><a class="btn" href="about.html">הסיפור שלנו</a></p>
       </div>
     </section>
 
@@ -704,7 +706,7 @@
         </details>
         <details>
           <summary data-edit="faq.5.q" data-label="שאלה 5">כמה עולה מבנה יביל?</summary>
-          <p data-edit="faq.5.a" data-label="תשובה 5" data-type="long">מבנה בסיסי מתחיל מ-2,000 ₪ למ"ר, כולל הובלה, מנוף והתקנה. מבנה סטנדרטי עם מטבח סטנדרטי, מקלחת ושירותים עולה 2,800 ₪ למ"ר, והובלה וחיבורים מתומחרים בו בנפרד. מטבח בהתאמה אישית הוא בתוספת מחיר. לדוגמה, מבנה בסיסי של 12 מ"ר מתחיל מ-24,000 ₪, של 40 מ"ר מ-80,000 ₪ ושל 60 מ"ר מ-120,000 ₪. המחירים לא כוללים מע"מ, הובלה חריגה או מנופים חריגים. המחיר הסופי נקבע לפי הגודל והמפרט, ונכתב בהצעה.</p>
+          <p data-edit="faq.5.a" data-label="תשובה 5" data-type="long">מבנה בסיסי מתחיל מ-2,000 ₪ למ"ר, כולל הובלה, מנוף והתקנה. מבנה סטנדרטי עם מטבח סטנדרטי, מקלחת ושירותים עולה 2,800 ₪ למ"ר, כולל הובלה, מנוף וחיבורים רגילים. מבנה ברמת VIP עולה 4,000 עד 4,500 ₪ למ"ר. מטבח בהתאמה אישית הוא בתוספת מחיר. לדוגמה, מבנה בסיסי של 12 מ"ר מתחיל מ-24,000 ₪, של 40 מ"ר מ-80,000 ₪ ושל 60 מ"ר מ-120,000 ₪. המחירים לא כוללים מע"מ, הובלה חריגה או מנופים חריגים. המחיר הסופי נקבע לפי הגודל והמפרט, ונכתב בהצעה.</p>
         </details>
         <details>
           <summary data-edit="faq.6.q" data-label="שאלה 6">מה כלול במחיר ההתחלתי?</summary>
@@ -716,7 +718,7 @@
         </details>
         <details>
           <summary data-edit="faq.8.q" data-label="שאלה 8">תוך כמה זמן המבנה אצלי?</summary>
-          <p data-edit="faq.8.a" data-label="תשובה 8" data-type="long">בית מודולרי רגיל מסופק תוך 2 עד 4 חודשים מההזמנה. בפרויקטים גדולים הזמן נקבע לפי הפרויקט ונכתב בהצעה.</p>
+          <p data-edit="faq.8.a" data-label="תשובה 8" data-type="long">מבנה סטנדרטי מסופק תוך חודש עד חודשיים מההזמנה. בפרויקטים גדולים הזמן נקבע לפי הפרויקט ונכתב בהצעה.</p>
         </details>
         <details>
           <summary data-edit="faq.9.q" data-label="שאלה 9">איזו אחריות מקבלים?</summary>
@@ -726,6 +728,7 @@
           <summary data-edit="faq.10.q" data-label="שאלה 10">לאן אתם מספקים?</summary>
           <p data-edit="faq.10.a" data-label="תשובה 10" data-type="long">לכל מקום בארץ שיש אליו דרך נוחה למשאית ולמנוף. אם אין גישה כזו, לפעמים אפשר לבנות את המבנה במקום. שלחו לנו מיקום ותמונות, ונבדוק. המשרד שלנו נמצא בירושלים, ברחוב אהליאב 3.</p>
         </details>
+        <p class="he-only center"><a class="btn" href="rules.html">לנוהל וכללי החברה המלאים לחצו כאן</a></p>
       </div>
     </section>
 
@@ -795,7 +798,7 @@
         <span data-edit="contact.hours">ראשון עד חמישי 9:00-18:00, שישי 9:00-13:00</span>
       </div>
     </div>
-    <nav class="wrap footer__guides he-only" aria-label="מדריכים"><a href="catalogs.html">קטלוגים</a><a href="knowledge.html">ידע מקצועי</a><a href="prices.html">מחירים לפי גודל</a><a href="homes.html">בתים למגורים</a><a href="offices.html">משרדים ניידים</a><a href="schools.html">כיתות ומוסדות</a><a href="permits.html">היתר למבנה יביל</a></nav>
+    <nav class="wrap footer__guides he-only" aria-label="מדריכים"><a href="catalogs.html">קטלוגים</a><a href="knowledge.html">ידע מקצועי</a><a href="prices.html">מחירים לפי גודל</a><a href="homes.html">בתים למגורים</a><a href="offices.html">משרדים ניידים</a><a href="schools.html">כיתות ומוסדות</a><a href="permits.html">היתר למבנה יביל</a><a href="projects.html">סיפורי הפרויקטים</a><a href="wheels.html">בית על גלגלים</a><a href="lifting.html">למה אוזני ההרמה חשובות</a><a href="about.html">הסיפור שלנו</a><a href="rules.html">נוהל וכללי החברה</a></nav>
     <div class="wrap footer__bottom"><span>© 2026 <span data-edit="brand.name">Globo-Mobil</span> · <span data-edit="brand.tagline">איכות ושירות ללא תחרות</span></span><span class="footer__legal"><a href="terms.html#terms">תנאי שימוש</a><a href="terms.html#shipping">משלוחים והובלה</a><a href="terms.html#returns">ביטולים והחזרות</a><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></span></div>
   </footer>
 

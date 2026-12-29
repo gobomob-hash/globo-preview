@@ -241,4 +241,13 @@ h1, h2, h3, .title, .panel__title, .cta__title, .hero__title, .say__text, .hl__t
 .cta .link { color: var(--accent-soft); }
 .tile--1 { min-height: min(50vw, 640px); }
 @media (max-width: 640px) { .tile--1 { min-height: 120vw; } }
+
+/* כרטיסי המחיר בטלפון: הכרטיס לא רחב מהמסך */
+.price { min-width: 0; }
+@media (max-width: 860px) {
+  .prices { grid-template-columns: minmax(0, 1fr); }
+  .price .price__num, .price:nth-child(2) .price__num { font-size: min(17vw, 96px); }
+  .price .price__num small, .price:nth-child(2) .price__num small { display: block; margin: 10px 0 0; }
+}
+.team p.center, .faq + p.center, #projects p.center { margin-top: 30px; }
 .a11y { bottom: 72px; }
