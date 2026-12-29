@@ -122,3 +122,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const mark = ul => [...ul.children].forEach(li => li.classList.toggle('is-extra', /בתוספת|בתשלום|extra|separate|additional/i.test(li.textContent)));
   document.querySelectorAll('.level__list').forEach(ul => { mark(ul); new MutationObserver(() => mark(ul)).observe(ul, { childList: true }); });
 });
+
+/* התבליט של אותיות הנירוסטה: ברק בקצוות, עובי של פח וצל. בספארי נשארת הגרסה הקלה מ-steel.css. */
+(() => {
+  if (/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)) return;
+  const f = (id, blur, h, t) => `<filter id="${id}" x="-3%" y="-12%" width="106%" height="140%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="${blur}" result="b"/>
+<feSpecularLighting in="b" surfaceScale="${h}" specularConstant="1.15" specularExponent="26" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
+<feComposite in="s" in2="SourceAlpha" operator="in" result="s1"/>
+<feDiffuseLighting in="b" surfaceScale="${h * .8}" diffuseConstant="1.25" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+<feBlend in="SourceGraphic" in2="d" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in" result="f"/>
+<feComposite in="s1" in2="f" operator="arithmetic" k2=".7" k3="1" result="face"/>
+<feFlood flood-color="#4a525b"/><feComposite in2="SourceAlpha" operator="in" result="e"/>
+${Array.from({ length: t }, (_, i) => `<feOffset in="e" dy="${i + 1}" result="e${i}"/>`).join('')}
+<feFlood flood-color="#111418"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dy="${t + 1}" result="k"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="${t * 4}"/><feComponentTransfer result="sh"><feFuncA type="linear" slope=".65"/></feComponentTransfer>
+<feMerge><feMergeNode in="sh"/><feMergeNode in="k"/>${Array.from({ length: t }, (_, i) => `<feMergeNode in="e${t - 1 - i}"/>`).join('')}<feMergeNode in="face"/></feMerge></filter>`;
+  const box = document.createElement('div');
+  box.setAttribute('aria-hidden', 'true');
+  box.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  box.innerHTML = `<svg width="0" height="0">${f('steel', 1.4, 5, 3)}${f('steel-s', .7, 2.4, 1)}</svg>`;
+  document.body.append(box);
+  document.documentElement.classList.add('has-steel');
+})();

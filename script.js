@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // סרטונים קצרים: מתנגנים רק כשהם על המסך, כדי לחסוך גלישה
-  const reels = document.querySelectorAll('.reel video, .house video');
+  const reels = document.querySelectorAll('.reel video');
   const calm = window.CALM;
   if (reels.length && 'IntersectionObserver' in window && !calm) {
     const vio = new IntersectionObserver(entries => entries.forEach(en => {
@@ -127,6 +127,15 @@ document.addEventListener('DOMContentLoaded', () => {
     reels.forEach(v => vio.observe(v));
   } else {
     reels.forEach(v => { v.controls = true; });
+  }
+
+  // סרטון הבית האמיתי: מתחיל בלחיצה, עם קול ועם פקדים
+  const hv = document.querySelector('.house video'), hp = document.querySelector('.house__play');
+  if (hv && hp) {
+    hp.addEventListener('click', () => { hv.controls = true; hv.play().catch(() => {}); hv.focus(); });
+    hv.addEventListener('play', () => { hp.hidden = true; });
+    hv.addEventListener('ended', () => { hp.hidden = false; hv.controls = false; hv.load(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (!es[0].isIntersecting) hv.pause(); }).observe(hv);
   }
 
   // כפתורי עצירה וקול. סרטון שהגולש עצר לא מתחיל שוב לבד
