@@ -1,0 +1,169 @@
+/* המראה ההייטקי: כחול לילה עמוק, הילות אור, זכוכית עם קו דק וזהב שזוהר.
+   נטען אחרון. הכחול והזהב עדיין מגיעים מאזור הניהול. */
+:root {
+  --deep: color-mix(in srgb, var(--blue) 26%, #03060C);
+  --deep-2: color-mix(in srgb, var(--blue) 52%, #03060C);
+  --bg: var(--deep);
+  --ink: #F3F6FC; --text: #F3F6FC;
+  --grey: transparent; --sand: transparent;
+  --muted: #A9B8D0; --muted-dark: #A9B8D0;
+  --line: rgb(255 255 255 / .13);
+  --teal: var(--yellow); --gold-text: var(--yellow);
+  --gold: linear-gradient(135deg, color-mix(in srgb, var(--yellow) 55%, #fff), var(--yellow) 48%, color-mix(in srgb, var(--yellow) 78%, #7A3F00));
+  --panel: linear-gradient(160deg, rgb(148 184 255 / .13), rgb(148 184 255 / .045) 55%);
+  --edge: inset 0 0 0 1px rgb(170 200 255 / .15), inset 0 1px 0 rgb(255 255 255 / .16);
+  --glass: rgb(20 32 54 / .62); --glass-dark: rgb(10 18 34 / .6);
+  --glow: color-mix(in srgb, var(--blue) 35%, #2F6BFF);
+}
+html { background: var(--deep); color-scheme: dark; }
+body { background: var(--deep); }
+:focus-visible, .lead :focus-visible, .price :focus-visible { outline-color: var(--yellow); box-shadow: 0 0 0 3px #03060C; }
+
+/* ---------- כותרות גדולות, עם מעבר אור ---------- */
+.title { font-weight: 700; font-size: clamp(42px, 6.4vw, 96px); line-height: 1.03; letter-spacing: -.042em; }
+.title, .panel__title, .cta__title, .price h3, .level__name { color: #fff; }
+.section .title:not(:has(span)), .title > span:first-of-type, .cta__title > span:first-child { background: linear-gradient(180deg, #fff 30%, #A9C0E8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.title > span:nth-of-type(2), .cta__title > span:last-child, .bento__cell b, .price__num { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.title > span, .cta__title > span { padding-block: .06em .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lead-in { color: var(--muted); }
+
+/* ---------- כפתורים ---------- */
+.btn, .plot .plot__wa { background: var(--gold); color: #14100A; box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 8px 30px -8px color-mix(in srgb, var(--yellow) 60%, transparent); transition: transform .45s var(--settle), box-shadow .3s, filter .3s; }
+.plot .plot__wa { background: linear-gradient(180deg, #16a07d, #0C6A53); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); }
+@media (hover: hover) { .btn:hover { filter: brightness(1.08); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 12px 44px -6px color-mix(in srgb, var(--yellow) 75%, transparent); } }
+.open .hero__actions .link { padding-inline: 26px; border-radius: 99px; background: rgb(255 255 255 / .1); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); }
+.open .hero__actions { gap: 12px 16px; }
+
+/* ---------- תפריט דק מזכוכית ---------- */
+.nav-wrap, .nav-dark .nav-wrap { background: color-mix(in srgb, var(--deep) 66%, transparent); box-shadow: inset 0 -1px 0 rgb(170 200 255 / .13); }
+.nav-wrap::after { display: none; }
+.nav-open:not(.menu-on) .nav-wrap { background: transparent; box-shadow: none; }
+.menu-on .nav-wrap { background: transparent; box-shadow: none; }
+.menu { background: color-mix(in srgb, var(--deep) 90%, transparent); }
+.menu a { font-size: 34px; font-weight: 700; }
+
+/* ---------- פתיחה ---------- */
+.open__stage, .field { background: #03060C; }
+.open__stage::after { background: radial-gradient(90% 70% at 78% 100%, rgb(3 6 12 / .82), transparent 70%), linear-gradient(rgb(3 6 12 / .5), transparent 24%, transparent 42%, rgb(3 6 12 / .86)); }
+.open .hero__title em { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.open__beats i { background-color: rgb(255 255 255 / .22); border-radius: 9px; }
+
+/* ---------- הסיפור ---------- */
+.story__stage { background: var(--deep); }
+.story__stage::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 58%; pointer-events: none; background: linear-gradient(color-mix(in srgb, var(--deep) 94%, transparent), color-mix(in srgb, var(--deep) 66%, transparent) 48%, transparent); }
+.story__stage :is(.panel, .tags, .progress) { z-index: 2; }
+.panel__title { font-weight: 700; letter-spacing: -.042em; text-shadow: 0 2px 40px rgb(3 6 12 / .55) !important; }
+.story__stage .panel__text, .story__stage.is-dark .panel__text { color: #D9E4F6; text-shadow: 0 1px 14px rgb(3 6 12 / .8); }
+.panel__num { background: var(--gold); border: 0; box-shadow: 0 0 34px color-mix(in srgb, var(--yellow) 60%, transparent); }
+.tags b { background: rgb(8 16 32 / .72); color: #fff; box-shadow: var(--edge), 0 8px 30px rgb(0 0 0 / .4); }
+.tags span::before { background: linear-gradient(var(--yellow), rgb(255 255 255 / .5)); }
+.tags span::after { background: var(--yellow); box-shadow: 0 0 14px var(--yellow); }
+.progress { background: rgb(8 16 32 / .55); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--edge); }
+.progress i { background-color: rgb(255 255 255 / .24); }
+.field__window::after { background: linear-gradient(transparent 45%, rgb(3 6 12 / .85)); }
+
+/* ---------- משפט גדול: הילה מאחוריו ---------- */
+.say { background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 70%), #03060C; }
+.say__text { font-size: clamp(34px, 5vw, 76px); font-weight: 700; line-height: 1.14; letter-spacing: -.036em; }
+
+/* ---------- רקעים: הילות אור מתחלפות ---------- */
+.highlights, .showroom, .section, .cta, .team, .clients, #plot, #build, #projects, #inside { background: var(--deep); position: relative; isolation: isolate; }
+.section--dark { background: #03060C; }
+:is(.highlights, .showroom, .section, .cta)::before { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(46% 620px at 82% 12%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 72%), radial-gradient(38% 520px at 10% 78%, color-mix(in srgb, var(--yellow) 11%, transparent), transparent 72%); }
+:is(#prices, #build, #projects, .clients)::before { transform: scaleX(-1); }
+:is(.section, .cta)::after { content: ''; position: absolute; inset: 0 12% auto; height: 1px; background: linear-gradient(90deg, transparent, rgb(170 200 255 / .3), transparent); }
+#prices { background: var(--deep); }
+
+/* ---------- זכוכית: כרטיסים ---------- */
+.level, .level:nth-child(2), .level:nth-child(3), .price, .price:nth-child(2), .tile, .tile--2, .tile--3, .bento__cell, .bento__cell--n3, .proj, .lead, .faq details {
+  background: var(--panel); color: var(--ink); box-shadow: var(--edge), 0 30px 70px -40px #000; position: relative;
+}
+/* אור עדין שהולך אחרי העכבר */
+.js .spot::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(160 195 255 / .17), transparent 65%); }
+@media (hover: hover) { .js .spot:hover::after { opacity: 1; } }
+.level:nth-child(3), .price:nth-child(2) { background: linear-gradient(165deg, color-mix(in srgb, var(--yellow) 24%, transparent), rgb(148 184 255 / .06) 60%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yellow) 55%, transparent), 0 0 80px -28px var(--yellow); }
+.level__name { font-weight: 700; }
+.level :is(.level__lead), .level:nth-child(3) .level__lead, .tile p, .tile--2 p, .tile--3 p, .bento__cell p, .bento__cell--n3 p, .price__num small, .price:nth-child(2) .price__num small { color: var(--muted); }
+.level__list, .level__list li, .price .level__list, .price .level__list li { border-color: var(--line) !important; }
+.price__num, .price:nth-child(2) .price__num { font-size: clamp(46px, 5.2vw, 76px); font-weight: 800; letter-spacing: -.045em; color: transparent; }
+.price__num small { letter-spacing: 0; -webkit-text-fill-color: var(--muted); }
+.tile h3 { font-weight: 700; color: #fff; }
+.bento__cell b, .bento__cell--n3 b { color: transparent; font-weight: 800; }
+.bento__cell--reel1, .bento__cell--reel2, .bento__cell--reel3, .bento__cell--photo { position: relative; }
+.stats__field path { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--yellow) 60%, transparent)); }
+.proj__body h3 { color: #fff; font-weight: 700; }
+.proj__count { color: var(--yellow); }
+.hl { box-shadow: var(--edge), 0 40px 90px -50px #000; }
+.hl::after { background: linear-gradient(rgb(3 6 12 / .86), rgb(3 6 12 / .45) 34%, transparent 66%); }
+:is(.house video, .team__photo, .plot__frame, .tour__frame, .showroom__frame) { box-shadow: 0 0 0 1px rgb(170 200 255 / .16), 0 40px 120px -50px color-mix(in srgb, var(--glow) 90%, transparent); }
+@media (hover: hover) { .proj:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yellow) 45%, transparent), 0 30px 80px -30px #000; } }
+
+/* ---------- בוררים ולחצנים ---------- */
+.seg, .showroom__lid, .hls__dots, .hls__play, .filter, .plot__btn { background: rgb(12 22 42 / .66); color: #fff; box-shadow: var(--edge); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.seg button { color: #fff; }
+.js .seg button[aria-pressed="true"] { color: #14100A; }
+.seg__thumb { background: var(--gold); box-shadow: 0 4px 24px -4px color-mix(in srgb, var(--yellow) 70%, transparent); }
+.filter:hover { background: rgb(148 184 255 / .2); }
+.filter.is-on { background: var(--gold); color: #14100A; box-shadow: none; }
+.plot__btn[aria-pressed="true"] { border-color: var(--yellow); }
+.hls__dots i { background: rgb(255 255 255 / .34); }
+.hls__dots .is-on i { background: #fff; }
+.hls__dots.is-playing .is-on i { background: linear-gradient(var(--yellow), var(--yellow)) right / 0 100% no-repeat rgb(255 255 255 / .3); }
+.projects-nav button { background: rgb(148 184 255 / .14); box-shadow: var(--edge); color: #fff; }
+.projects-nav button:hover { background: rgb(148 184 255 / .26); }
+.plot__sliders input { accent-color: var(--yellow); }
+.plot__frame { background: var(--deep-2); }
+
+/* ---------- הדגם ---------- */
+.showroom__frame::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 40%; pointer-events: none; background: linear-gradient(color-mix(in srgb, var(--deep) 80%, transparent), transparent); }
+.showroom__frame .scene { z-index: 0; }
+.showroom .showroom__note, .showroom:not([data-level="2"]) .showroom__note { color: #E6EEFA; text-shadow: 0 1px 8px rgb(3 6 12 / .8); }
+.house strong { color: #fff; }
+
+/* ---------- לקוחות: הלוגואים על זכוכית בהירה, כדי שהצבעים שלהם יישארו מדויקים ---------- */
+.clients__row { gap: 18px; }
+.clients__row li { background: linear-gradient(180deg, #fff, #E4ECF9); box-shadow: 0 0 0 1px rgb(255 255 255 / .5), 0 24px 60px -30px color-mix(in srgb, var(--glow) 90%, #000); transition: transform .5s var(--settle); }
+@media (hover: hover) { .clients__row li:hover { transform: translateY(-5px); } }
+
+/* ---------- שאלות ---------- */
+.faq .title { margin-bottom: 0; }
+.faq details, .faq details:last-child { border: 0; border-radius: 22px; margin-top: 12px; padding-inline: 26px; }
+.faq details[open] summary { color: var(--yellow); }
+.faq summary::after { left: 6px; }
+
+/* ---------- יצירת קשר ---------- */
+.cta__title { font-size: clamp(52px, 8vw, 124px); font-weight: 800; }
+.lead { -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.lead :is(input:not([type="checkbox"]), select, textarea) { background: rgb(3 8 18 / .6); color: #fff; border-color: #6E82A3; color-scheme: dark; }
+.lead :is(input:not([type="checkbox"]), select, textarea):focus { background: rgb(3 8 18 / .85); border-color: var(--yellow); }
+.lead select option { background: #0B1730; color: #fff; }
+.lead [aria-invalid="true"] { border-color: #FF8A80 !important; }
+.lead__msg--bad { color: #FF9E95; }
+.lead .lead__check input { accent-color: var(--yellow); }
+
+.footer { background: #03060C; box-shadow: inset 0 1px 0 var(--line); padding-top: 48px; }
+.footer__logo { mix-blend-mode: normal; padding: 12px 16px; background: #fff; border-radius: 16px; }
+.a11y__open { background: var(--deep-2); border-color: rgb(255 255 255 / .7); }
+.a11y__panel { color-scheme: light; }
+.a11y__panel [aria-pressed="true"] { background: #0A2342; border-color: #0A2342; }
+.wa-float { box-shadow: 0 8px 34px -6px #0E7A5F; }
+.lightbox { background: rgb(3 6 12 / .94); }
+.doc { position: relative; }
+.doc h1 { font-weight: 700; }
+
+@media (max-width: 640px) {
+  .title { font-size: clamp(38px, 11.2vw, 52px); }
+  .cta__title { font-size: 15vw; }
+  .faq details { padding-inline: 18px; }
+  .open .hero__actions .link { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-transparency: reduce) { :root { --glass: #14203A; --blur: none; } .nav-wrap, .nav-dark .nav-wrap, .menu { background: var(--deep); } .seg, .filter, .showroom__lid, .hls__dots, .hls__play, .plot__btn { background: #14203A; } }
+.a11y-contrast { --muted: #EDF2FA; --muted-dark: #EDF2FA; --line: #8FA3C4; --teal: #FFD577; --gold-text: #FFD577; --glass: #0B1730; }
+.a11y-contrast :is(.title, .title > span, .cta__title > span, .bento__cell b, .price__num, .open .hero__title em) { background: none !important; color: #fff !important; }
+@media (forced-colors: active) { :is(.title, .title > span, .cta__title > span, .bento__cell b, .price__num, .open .hero__title em) { background: none; color: CanvasText; } }
+
+/* ליטוש */
+.price__num, .price:nth-child(2) .price__num { -webkit-text-fill-color: transparent; font-size: clamp(42px, 4.4vw, 62px); white-space: nowrap; }
+:is(.highlights, .showroom, .section, .cta)::before { background: radial-gradient(52% 760px at 84% 10%, color-mix(in srgb, var(--glow) 52%, transparent), transparent 74%), radial-gradient(44% 640px at 8% 80%, color-mix(in srgb, var(--yellow) 17%, transparent), transparent 74%); }
+.a11y-contrast .price__num { -webkit-text-fill-color: #fff !important; }
+.footer { padding-bottom: 96px; }

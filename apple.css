@@ -1,0 +1,133 @@
+/* שכבת הליטוש בסגנון אפל: טיפוגרפיה לפי גודל, חומרים שקופים, משוב מיידי ותנועה קפיצית.
+   נטענת אחרי style.css. כל התנועה כבויה כשהגולש ביקש פחות תנועה. */
+:root {
+  /* קפיץ בלי קפיצה מיותרת (ריסון 1), וקפיץ עם מעט תנופה */
+  --spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017, 1.045 22.6%, 1.026 28.3%, .999 38%, 1);
+  --settle: linear(0, .06 4%, .2 9%, .46 18%, .67 27%, .81 36%, .9 46%, .955 57%, .985 71%, 1);
+  --glass: rgb(236 236 241 / .72);
+  --glass-dark: rgb(40 40 44 / .58);
+  --blur: saturate(180%) blur(22px);
+  interpolate-size: allow-keywords;
+}
+
+/* ---------- טיפוגרפיה: ככל שהאות גדולה, הריווח צפוף יותר ---------- */
+body { letter-spacing: 0; }
+h1, h2, h3 { letter-spacing: -.022em; }
+.title { font-size: clamp(38px, 5.2vw, 76px); line-height: 1.07; letter-spacing: -.03em; }
+.title.lead-tight, .cta__title { letter-spacing: -.034em; }
+.open .hero__title { letter-spacing: -.04em; }
+.open .hero__title em { letter-spacing: -.028em; }
+.say__text { letter-spacing: -.026em; line-height: 1.22; }
+.level__name, .tile h3 { letter-spacing: -.026em; }
+.proj__body h3, .lead__title { font-size: 26px; letter-spacing: -.018em; }
+.lead-in { letter-spacing: -.008em; }
+.nav__links, .nav__actions, .proj__count, .footer { letter-spacing: .002em; }
+.price__num, .bento__cell b { font-variant-numeric: tabular-nums; }
+
+/* ---------- משוב ברגע הנגיעה ---------- */
+button, .btn, .link, .plot__file, .wa-float, .tile, .nav a { -webkit-tap-highlight-color: transparent; }
+button, a, summary, label { touch-action: manipulation; }
+.btn, .seg button, .filter, .plot__btn, .showroom__lid, .hls__play, .projects-nav button, .vbtn, .lightbox button, .menu-btn {
+  transition: transform .45s var(--settle), background-color .25s, color .25s, opacity .25s, border-color .25s;
+}
+.btn:active, .filter:active, .plot__btn:active, .showroom__lid:active, .hls__play:active, .projects-nav button:active, .vbtn:active, .lightbox button:active, .menu-btn:active, .wa-float.is-shown:active, .a11y__open:active {
+  transform: scale(.95); transition: transform .09s ease-out;
+}
+.link svg { transition: transform .4s var(--settle); }
+@media (hover: hover) { .link:hover svg { transform: translateX(-4px); } .link:hover span { text-decoration: none; } }
+
+/* ---------- תפריט: שכבה שקופה, והתוכן עובר מתחתיה ---------- */
+.nav-wrap { background: rgb(255 255 255 / .72); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.nav-dark .nav-wrap { background: rgb(22 22 24 / .66); }
+.nav-wrap::after { content: ''; position: absolute; inset: 100% 0 auto; height: 14px; pointer-events: none; background: linear-gradient(rgb(0 0 0 / .05), transparent); transition: opacity .3s; }
+.nav-open:not(.menu-on) .nav-wrap { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.nav-open .nav-wrap::after, .nav-dark .nav-wrap::after, .menu-on .nav-wrap::after { opacity: 0; }
+
+.menu-btn { display: none; width: 44px; height: 44px; margin-inline-end: -8px; border-radius: 50%; place-items: center; position: relative; }
+.menu-btn i { position: absolute; right: 12px; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .45s var(--settle); }
+.menu-btn i:first-child { transform: translateY(-4px); }
+.menu-btn i:last-child { transform: translateY(4px); }
+.menu-on .menu-btn i:first-child { transform: rotate(45deg); }
+.menu-on .menu-btn i:last-child { transform: rotate(-45deg); }
+.menu-on .nav-wrap { background: transparent; color: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.menu-on { overflow: hidden; }
+.menu { position: fixed; inset: 0; z-index: 49; padding: 84px 28px 40px; overflow-y: auto; background: rgb(250 250 252 / .86); -webkit-backdrop-filter: saturate(180%) blur(34px); backdrop-filter: saturate(180%) blur(34px); clip-path: inset(0 0 100%); visibility: hidden; transition: clip-path .5s var(--settle), visibility 0s .5s; }
+.menu-on .menu { clip-path: inset(0); visibility: visible; transition: clip-path .55s var(--settle), visibility 0s; }
+.menu a { display: flex; align-items: center; min-height: 58px; font-size: 28px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); opacity: 0; transform: translateY(-14px); transition: opacity .25s, transform .5s var(--settle); }
+.menu-on .menu a { opacity: 1; transform: none; transition-delay: calc(60ms + var(--n) * 28ms); }
+.menu a:active { opacity: .5; transition-duration: .08s; transition-delay: 0s; }
+.menu__foot { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.menu .menu__foot a { min-height: 48px; font-size: 19px; font-weight: 500; letter-spacing: 0; color: var(--teal); }
+@container (max-width: 940px) { .menu-btn { display: grid; } }
+@media (max-width: 960px) { .menu-btn { display: grid; } .nav__actions { gap: 10px; } }
+
+/* ---------- בורר: הסימון מחליק בין האפשרויות ---------- */
+.seg { position: relative; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .06); }
+.seg button { position: relative; z-index: 1; }
+.js .seg button[aria-pressed="true"] { background: none; color: var(--ink); font-weight: 600; }
+.seg__thumb { position: absolute; top: 5px; bottom: 5px; left: 0; width: var(--w, 0); border-radius: 99px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .14), 0 3px 12px rgb(0 0 0 / .1); transform: translateX(var(--x, 0)); opacity: 0; transition: transform .5s var(--settle), width .5s var(--settle), opacity .2s; }
+.seg__thumb.is-set { opacity: 1; }
+.showroom__lid, .hls__dots, .hls__play, .projects-nav button { background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.vbtn { background: var(--glass-dark); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .28); }
+.tags b { background: rgb(255 255 255 / .82); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+
+/* ---------- כרטיסים ---------- */
+.tile img { transition: transform 1s var(--settle); }
+.price { display: flex; flex-direction: column; padding: clamp(30px, 3.2vw, 48px); }
+.price .level__list { border-top-color: rgb(0 0 0 / .1); }
+.price .level__list li { border-bottom-color: rgb(0 0 0 / .1); }
+.price .level__list li:last-child { border-bottom: 0; }
+.clients__row li { border: 0; background: var(--grey); }
+.clients__row img { mix-blend-mode: multiply; }
+.lead { box-shadow: 0 2px 6px rgb(0 0 0 / .03), 0 18px 50px rgb(0 0 0 / .06); }
+.lead :is(input:not([type="checkbox"]), select, textarea) { background: #FBFBFD; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.lead :is(input:not([type="checkbox"]), select, textarea):focus { background: #fff; outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--yellow) 34%, transparent); }
+@media (hover: hover) {
+  .tile:hover img { transform: scale(1.025); }
+  .proj { transition: box-shadow .4s; }
+  .proj:hover { box-shadow: 0 10px 34px rgb(0 0 0 / .1); }
+}
+
+/* ---------- שאלות: נפתחות ונסגרות באותה תנועה ---------- */
+.faq details::details-content { height: 0; opacity: 0; overflow: clip; transition: height .45s var(--settle), opacity .3s, content-visibility .45s allow-discrete; }
+.faq details[open]::details-content { height: auto; opacity: 1; }
+.faq summary:active { opacity: .55; }
+
+/* ---------- תמונות בגדול ---------- */
+.lightbox { background: rgb(0 0 0 / .92); touch-action: none; }
+.lightbox__fig img { will-change: transform; user-select: none; -webkit-user-drag: none; }
+.lightbox button { background: rgb(255 255 255 / .16); color: #fff; }
+
+/* ---------- כניסה לתמונה בגלילה ---------- */
+.rv { opacity: 0; transform: translateY(26px); }
+.rv-in { opacity: 1; transform: none; transition: opacity .7s ease-out var(--d, 0s), transform .95s var(--settle) var(--d, 0s); }
+
+/* ---------- מי שביקש פחות שקיפות, יותר ניגודיות או פחות תנועה ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: #E8E8ED; --glass-dark: #1D1D1F; --blur: none; }
+  .nav-wrap, .menu { background: #fff; } .nav-dark .nav-wrap { background: #161618; }
+  .lightbox { background: #000; }
+}
+@media (prefers-contrast: more) {
+  :root { --glass: #fff; --muted: #333336; }
+  .seg, .showroom__lid, .hls__dots, .hls__play { box-shadow: 0 0 0 1.5px var(--ink); }
+  .nav-wrap { background: #fff; } .nav-dark .nav-wrap { background: #000; }
+}
+.a11y-contrast { --glass: #fff; }
+.a11y-contrast .seg { box-shadow: 0 0 0 1.5px var(--ink); }
+.a11y-calm .rv, .a11y-calm .menu a { opacity: 1; transform: none; }
+@media (max-width: 640px) {
+  .title { font-size: clamp(36px, 10.4vw, 46px); }
+  .lightbox__nav { top: auto; bottom: 26px; }
+}
+
+/* מעבר שפה, וכותרות משנה בדפי התקנון */
+.nav__lang { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; font-size: 16px; font-weight: 600; }
+.doc h3 { font-size: 20px; margin-top: 22px; }
+.doc h2[id], .proj[id] { scroll-margin-top: 90px; }
+@media (max-width: 640px) { .nav__actions .nav__lang { padding-inline: 4px; } }
+.footer__legal { flex-wrap: wrap; }
+/* באנגלית המילים ארוכות יותר: עוברים לכפתור תפריט מוקדם יותר */
+@media (max-width: 1260px) { [lang="en"] .nav__links { display: none; } [lang="en"] .menu-btn { display: grid; } }
+@media (max-width: 1160px) { .nav__links { display: none; } .menu-btn { display: grid; } }
+.a11y { bottom: 72px; }

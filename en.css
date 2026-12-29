@@ -1,0 +1,19 @@
+/* התאמות לדפים באנגלית: היפוך כיוון ממה שנכתב לעברית */
+[dir="ltr"] .link svg, [dir="ltr"] .projects-nav svg, [dir="ltr"] .lightbox__nav svg { transform: scaleX(-1); }
+@media (hover: hover) { [dir="ltr"] .link:hover svg { transform: scaleX(-1) translateX(-4px); } }
+[dir="ltr"] .open__beats i { background-position: left, 0 0; }
+[dir="ltr"] .progress i { background-position: left, 0 0; }
+[dir="ltr"] .hls__dots.is-playing .is-on i { background-position: left; }
+[dir="ltr"] .tags b { direction: ltr; }
+[dir="ltr"] .bento__cell b, [dir="ltr"] .lead input[dir="ltr"] { text-align: left; }
+[dir="ltr"] .faq summary::after { left: auto; right: 10px; }
+[dir="ltr"] .lightbox__close { left: auto; right: 20px; }
+[dir="ltr"] .lightbox__nav--prev { right: auto; left: 20px; }
+[dir="ltr"] .lightbox__nav--next { left: auto; right: 20px; }
+[dir="ltr"] .plot__tag { right: auto; left: 16px; }
+[dir="ltr"] .skip { right: auto; left: 8px; }
+[dir="ltr"] .title { max-width: 15em; }
+@media (min-width: 760px) { [dir="ltr"] .bento__cell--photo::after { background: linear-gradient(90deg, rgb(0 0 0 / .86) 20%, rgb(0 0 0 / .1) 85%); } }
+[dir="ltr"] .faq summary { padding: 24px 48px 24px 0; }
+[dir="ltr"] .faq details p { padding: 0 48px 28px 0; }
+@media (max-width: 640px) { [dir="ltr"] .open .hero__title { font-size: 11.2vw; } [dir="ltr"] .open .hero__title em { font-size: .74em; } }
