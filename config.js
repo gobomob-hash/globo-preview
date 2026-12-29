@@ -4,5 +4,8 @@
 // המפתח הציבורי מיועד להיות גלוי באתר. אף פעם לא שמים כאן את המפתח הסודי (service_role / secret).
 window.SITE_CONFIG = {
   supabaseUrl: 'https://bixdfubvngjpoiwcpjai.supabase.co',
-  supabaseKey: 'sb_publishable_E2ckyMsJy90rF7nGWAcsUg_mKT2xiZB'
+  supabaseKey: 'sb_publishable_E2ckyMsJy90rF7nGWAcsUg_mKT2xiZB',
+  // מדידה. כל עוד ריק, אין מדידה ואין הודעה לגולש. המזהים האלה גלויים לכולם ואינם סוד.
+  clarityId: '', // מפת חום והקלטות (Microsoft Clarity)
+  gaId: '' // גוגל אנליטיקס, מתחיל ב-G-
 };

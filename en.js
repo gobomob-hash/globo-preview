@@ -36,5 +36,11 @@ window.EN_TEXT = {
  "נגישות": "Accessibility",
  "איפוס ההגדרות": "Reset settings",
  "accessibility.html": "en-accessibility.html",
- "הצהרת נגישות": "Accessibility statement"
+ "הצהרת נגישות": "Accessibility statement",
+ "אישור מדידה": "Measurement consent",
+ "אפשר למדוד גלילה ולחיצות, בעזרת גוגל ומיקרוסופט, כדי לשפר את האתר?": "May we measure scrolling and clicks, using Google and Microsoft, to improve this site?",
+ "privacy.html": "en-privacy.html",
+ "פרטים": "Details",
+ "מאשר/ת": "I agree",
+ "לא תודה": "No thanks"
 };
