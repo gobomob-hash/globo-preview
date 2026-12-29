@@ -57,10 +57,13 @@
   const bar = $('.lib__bar', root), find = $('.lib__search', root), none = $('.lib__none', root);
   let on = '';
   function filter() {
-    const q = find ? find.value.trim() : ''; let shown = 0;
+    const plain = t => t.replace(/["'״׳”“]/g, '').toLowerCase();
+    const words = plain(find ? find.value : '').split(/\s+/).filter(Boolean); let shown = 0;
     $$('.lib__sec', root).forEach(s => {
-      let n = 0;
-      $$('.lib__grid > *', s).forEach(c => { const hit = !q || c.textContent.includes(q); c.hidden = !hit; if (hit) n++; });
+      let n = 0, top = false;
+      $$('.lib__grid > *', s).forEach(c => { const t = plain(c.textContent + ' ' + (c.dataset.k || '')), hit = words.every(w => t.includes(w)); c.hidden = !hit; if (hit) n++;
+        const sm = $('summary', c); if (hit && sm && words.length) { const h = plain(sm.textContent + ' ' + (c.dataset.k || '')); if (words.every(w => h.includes(w))) top = true; } });
+      if (kind === 'questions') s.style.order = top || !words.length ? 1 : 2; // נושא שהמילה מופיעה בו בשאלה עצמה עולה למעלה
       s.hidden = Boolean(on && s.dataset.cat !== on) || !n; if (!s.hidden) shown++;
     });
     if (none) none.hidden = Boolean(shown);

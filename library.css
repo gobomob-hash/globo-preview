@@ -75,3 +75,20 @@
 .lib__card--go .lib__links a::after { content: ''; position: absolute; inset: 0; border-radius: 22px; }
 .lib__card--go .lib__links a:focus-visible { outline: none; } .lib__card--go .lib__links a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 860px) { .lib__card--go .lib__count { inset: auto 12px 12px auto; } }
+
+/* דף כל השאלות וטבלת רמות הגימור */
+.lib__grid.faqs { display: block; margin-top: 12px; }
+.cmp table { min-width: 860px; }
+.g .cmp__hint { display: none; font-size: 16px; color: var(--muted); }
+.lib[data-lib="questions"] { display: flex; flex-direction: column; }
+.lib[data-lib="questions"] > :is(.lib__none, .lib__end) { order: 3; }
+.lib[data-lib="questions"] > .lib__sec { order: 1; }
+.cmp tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: #17181d; }
+@media (max-width: 700px) {
+  .lib__bar--q { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .lib__bar--q .lib__chip { flex: none; }
+  .lib__bar--q .lib__search { flex: 0 0 210px; order: -1; }
+  .cmp table { min-width: 700px; }
+  .cmp tbody th { white-space: normal; width: 104px; min-width: 104px; }
+  .cmp__hint { display: block !important; }
+}

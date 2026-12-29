@@ -265,4 +265,6 @@ h1, h2, h3, .title, .panel__title, .cta__title, .hero__title, .say__text, .hl__t
 .eyebrow::before { content: ''; flex: none; width: 38px; height: 2px; border-radius: 2px; background: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .js .open .hero__incl { animation: none; } }
 #faq .title { text-align: start; margin-inline: 0 auto; }
+
+.level__more { display: inline-block; margin-top: 20px; padding-block: 6px; font-size: 17px; font-weight: 600; color: var(--accent-soft); text-decoration: underline; text-underline-offset: 4px; }
 .a11y { bottom: 72px; }
